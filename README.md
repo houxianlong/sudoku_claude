@@ -1,73 +1,94 @@
-# React + TypeScript + Vite
+# 数独游戏 (Sudoku)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个使用 React + TypeScript + Vite 构建的现代数独游戏。
 
-Currently, two official plugins are available:
+## 功能特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **三种难度级别**：简单、中等、困难，满足不同水平玩家需求
+- **智能提示系统**：每局最多 3 次提示，帮助你突破困境
+- **计时功能**：记录解题时间，挑战自我极限
+- **键盘支持**：方向键移动光标，数字键 1-9 填入，Delete/Backspace 清除
+- **视觉反馈**：选中高亮、相同数字高亮、宫格边框清晰区分
+- **公平的题目生成**：确保每行、每列、每宫都有合理的提示数分布
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** - 前端框架
+- **TypeScript** - 类型安全
+- **Vite** - 快速构建工具
+- **React Compiler** - 自动优化渲染性能
+- **Jest + React Testing Library** - 测试框架
 
-## Expanding the ESLint configuration
+## 快速开始
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 安装依赖
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 启动开发服务器
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# 构建生产版本
+npm run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 运行测试
+npm test
+
+# 预览生产构建
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 游戏规则
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. 数独盘面为 9×9 的网格，分为 9 个 3×3 的宫
+2. 目标是用数字 1-9 填满所有空格
+3. 每行、每列、每个宫内的数字都不能重复
+4. 初始给出的数字不能修改
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 难度说明
+
+| 难度 | 提示数范围 | 特点 |
+|------|-----------|------|
+| 简单 | 51-61 个 | 适合新手，每行每列都有充足提示 |
+| 中等 | 36-46 个 | 需要一定的推理技巧 |
+| 困难 | 26-36 个 | 挑战逻辑思维极限，保证唯一解 |
+
+## 项目结构
+
 ```
+src/
+├── components/      # React 组件
+│   ├── Board.tsx    # 数独棋盘
+│   ├── Cell.tsx     # 单个格子
+│   ├── NumberPad.tsx # 数字输入面板
+│   ├── Timer.tsx    # 计时器
+│   └── ...
+├── hooks/           # 自定义 Hooks
+│   ├── useGame.ts   # 游戏状态管理
+│   └── useTimer.ts  # 计时器逻辑
+├── logic/           # 核心算法
+│   ├── generator.ts # 题目生成（回溯算法）
+│   └── validator.ts # 棋盘验证
+├── types/           # TypeScript 类型定义
+└── assets/          # 静态资源
+```
+
+## 题目生成算法
+
+本项目的数独生成采用以下策略确保题目质量：
+
+1. **回溯法生成终盘**：随机生成一个合法完整的数独终盘
+2. **约束挖洞**：移除数字时保持以下约束：
+   - 第一行至少保留 5 个提示数（便于上手）
+   - 每行至少保留 2 个提示数
+   - 每列至少保留 2 个提示数
+   - 每宫至少保留 3 个提示数
+3. **唯一解验证**：困难难度下，确保移除后仍有唯一解
+
+## 在线体验
+
+访问 [https://houxianlong.github.io/sudoku_claude](https://houxianlong.github.io/sudoku_claude) 即可开始游戏。
+
+## License
+
+MIT
