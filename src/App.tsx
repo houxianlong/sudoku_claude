@@ -97,6 +97,7 @@ function App() {
       <Board
         puzzle={game.puzzle}
         current={game.current}
+        solution={game.solution}
         selectedCell={game.selectedCell}
         onCellClick={selectCell}
       />

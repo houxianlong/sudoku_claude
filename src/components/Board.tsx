@@ -4,11 +4,12 @@ import { Cell } from './Cell';
 interface BoardProps {
   puzzle: Grid;
   current: Grid;
+  solution: Grid;
   selectedCell: [number, number] | null;
   onCellClick: (row: number, col: number) => void;
 }
 
-export function Board({ puzzle, current, selectedCell, onCellClick }: BoardProps) {
+export function Board({ puzzle, current, solution, selectedCell, onCellClick }: BoardProps) {
   const [selRow, selCol] = selectedCell ?? [-1, -1];
   const selectedValue = selectedCell ? current[selRow][selCol] : 0;
 
@@ -27,16 +28,20 @@ export function Board({ puzzle, current, selectedCell, onCellClick }: BoardProps
               (ri === selRow || ci === selCol ||
                (ri >= blockRow && ri < blockRow + 3 && ci >= blockCol && ci < blockCol + 3));
             const isSameValue = selectedValue !== 0 && val === selectedValue && !isSelected;
+            // 错误检测：当前值不为 0 且与 solution 不匹配
+            const isError = val !== 0 && puzzle[ri][ci] === 0 && val !== solution[ri][ci];
 
             return (
               <Cell
                 key={`${ri}-${ci}`}
+                row={ri}
+                col={ci}
                 value={val}
                 isInitial={puzzle[ri][ci] !== 0}
                 isSelected={isSelected}
                 isHighlighted={isHighlighted}
                 isSameValue={isSameValue}
-                isError={false} //我们只对冲突做错误标记
+                isError={isError}
                 onClick={() => onCellClick(ri, ci)}
               />
             );

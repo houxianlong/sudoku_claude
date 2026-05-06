@@ -1,14 +1,16 @@
 interface CellProps {
+  row: number;
+  col: number;
   value: number;
   isInitial: boolean;
   isSelected: boolean;
-  isHighlighted: boolean;    // same row/col/block
-  isSameValue: boolean;      // same number
+  isHighlighted: boolean;
+  isSameValue: boolean;
   isError: boolean;
   onClick: () => void;
 }
 
-export function Cell({ value, isInitial, isSelected, isHighlighted, isSameValue, isError, onClick }: CellProps) {
+export function Cell({ row, col, value, isInitial, isSelected, isHighlighted, isSameValue, isError, onClick }: CellProps) {
   const classNames = [
     'cell',
     isSelected ? 'cell--selected' : '',
@@ -23,7 +25,7 @@ export function Cell({ value, isInitial, isSelected, isHighlighted, isSameValue,
     <button
       className={classNames}
       onClick={onClick}
-      aria-label={`Row ${Math.floor(0 / 9) + 1}, Column ${(0 % 9) + 1}${value ? `, value ${value}` : ', empty'}`}
+      aria-label={`Row ${row + 1}, Column ${col + 1}${value ? `, value ${value}` : ', empty'}`}
     >
       {value !== 0 ? value : ''}
     </button>
