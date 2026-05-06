@@ -1,0 +1,409 @@
+/* 全局样式 */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --error: #ef4444;
+  --success: #22c55e;
+  --cell-size: 44px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 难度选择页 */
+.difficulty-select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.difficulty-select__title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.difficulty-select__subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0 0 32px;
+}
+
+.difficulty-select__buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficulty-select__btn {
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: 600;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 120px;
+}
+
+.difficulty-select__btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.difficulty-select__btn:active {
+  transform: translateY(0);
+}
+
+.difficulty-select__btn--easy { border-color: #22c55e; color: #16a34a; }
+.difficulty-select__btn--easy:hover { background: #f0fdf4; }
+.difficulty-select__btn--medium { border-color: #eab308; color: #ca8a04; }
+.difficulty-select__btn--medium:hover { background: #fefce8; }
+.difficulty-select__btn--hard { border-color: #ef4444; color: #dc2626; }
+.difficulty-select__btn--hard:hover { background: #fef2f2; }
+
+/* 游戏页面 */
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  max-width: 500px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.game__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.game__back {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-weight: 500;
+}
+
+.game__back:hover {
+  text-decoration: underline;
+}
+
+.game__info {
+  margin-bottom: 8px;
+}
+
+.game__difficulty {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 计时器 */
+.timer {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+/* 棋盘 */
+.board {
+  display: inline-flex;
+  flex-direction: column;
+  border: 3px solid var(--text);
+  border-radius: 4px;
+  user-select: none;
+  margin-bottom: 16px;
+}
+
+.board__row {
+  display: flex;
+}
+
+/* 单元格 */
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 1px solid #cbd5e1;
+  background: var(--card-bg);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  transition: background 0.1s;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.cell--initial {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cell--selected {
+  background: #bfdbfe !important;
+}
+
+.cell--highlighted {
+  background: #eff6ff;
+}
+
+.cell--same-value {
+  background: #dbeafe;
+}
+
+.cell--error {
+  color: var(--error);
+  background: #fef2f2;
+}
+
+.cell:hover {
+  background: #f1f5f9;
+}
+
+/* 3x3 宫格粗边框 */
+.board__row:nth-child(3) .cell,
+.board__row:nth-child(6) .cell {
+  border-bottom-width: 3px;
+  border-bottom-color: var(--text);
+}
+
+.board__row .cell:nth-child(3),
+.board__row .cell:nth-child(6) {
+  border-right-width: 3px;
+  border-right-color: var(--text);
+}
+
+.board__row:first-child .cell {
+  border-top: none;
+}
+
+.board__row .cell:first-child {
+  border-left: none;
+}
+
+/* 数字键盘 */
+.number-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 396px;
+}
+
+.number-pad__grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+}
+
+.number-pad__btn {
+  aspect-ratio: 1;
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.1s;
+  padding: 0;
+  font-family: inherit;
+}
+
+.number-pad__btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.number-pad__btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.number-pad__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.number-pad__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.number-pad__action-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.1s;
+  font-family: inherit;
+}
+
+.number-pad__action-btn:hover:not(:disabled) {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.number-pad__action-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.number-pad__action-btn--hint {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.number-pad__action-btn--hint:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+/* 模态弹窗 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+  width: 90%;
+  animation: scaleIn 0.2s;
+}
+
+.modal__message {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 24px;
+  line-height: 1.4;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modal__btn {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.modal__btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.modal__btn--restart {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.modal__btn--restart:hover {
+  background: var(--primary-hover) !important;
+  color: white !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 38px;
+  }
+
+  .difficulty-select__title {
+    font-size: 28px;
+  }
+
+  .number-pad__btn {
+    font-size: 16px;
+  }
+
+  .modal {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --cell-size: 32px;
+  }
+}
